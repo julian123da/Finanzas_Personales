@@ -1,0 +1,25 @@
+﻿.stat-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+  }
+
+  &.income .stat-icon  { background: #e8f5e9; }
+  &.expense .stat-icon { background: #fce4ec; }
+  &.balance .stat-icon { background: #e3f2fd; }
+
+  .stat-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-size: 1.3rem;
+    color: #1a1a2e;
+  }
+}
+

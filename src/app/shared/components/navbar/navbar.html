@@ -1,0 +1,11 @@
+﻿<header class="app-navbar d-flex align-items-center justify-content-between px-4">
+  <h6 class="mb-0 text-muted fw-normal">Bienvenido,
+    <strong class="text-dark">{{ auth.currentUser()?.name }}</strong>
+  </h6>
+  <div class="d-flex align-items-center gap-2">
+    <span class="badge bg-light text-dark border">Junio 2026</span>
+    <div class="avatar rounded-circle bg-primary text-white d-flex align-items-center justify-content-center">
+      {{ auth.currentUser()?.name?.charAt(0) }}
+    </div>
+  </div>
+</header>

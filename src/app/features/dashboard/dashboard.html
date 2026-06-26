@@ -1,0 +1,58 @@
+﻿<div class="dashboard">
+
+  <div class="mb-4">
+    <h5 class="fw-bold mb-1">Dashboard</h5>
+    <p class="text-muted small mb-0">Resumen financiero de junio 2026</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <app-stat-card title="Ingresos totales" [amount]="finance.totalIncome()" icon="$" type="income"></app-stat-card>
+    </div>
+    <div class="col-md-4">
+      <app-stat-card title="Gastos totales" [amount]="finance.totalExpenses()" icon="-" type="expense"></app-stat-card>
+    </div>
+    <div class="col-md-4">
+      <app-stat-card title="Balance actual" [amount]="finance.balance()" icon="=" type="balance"></app-stat-card>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm p-4">
+        <h6 class="fw-semibold mb-3">Gastos por categoria</h6>
+        <div class="chart-wrapper">
+          <canvas #expenseChart></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm p-4">
+        <h6 class="fw-semibold mb-3">Transacciones recientes</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small">
+            <thead class="table-light">
+              <tr>
+                <th>Descripcion</th>
+                <th>Categoria</th>
+                <th class="text-end">Monto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let t of recentTransactions">
+                <td>{{ t.description }}</td>
+                <td><span class="badge bg-light text-dark border">{{ t.category }}</span></td>
+                <td class="text-end fw-semibold"
+                  [class.text-success]="t.type === 'income'"
+                  [class.text-danger]="t.type === 'expense'">
+                  {{ t.type === 'income' ? '+' : '-' }}{{ t.amount | currencyFormat }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,11 @@
+﻿<div class="stat-card card border-0 shadow-sm h-100" [ngClass]="type">
+  <div class="card-body d-flex align-items-center gap-3 p-4">
+    <div class="stat-icon rounded-circle d-flex align-items-center justify-content-center">
+      <span class="stat-label-icon">{{ icon }}</span>
+    </div>
+    <div>
+      <p class="text-muted small mb-1">{{ title }}</p>
+      <h4 class="mb-0 fw-bold">{{ amount | currencyFormat }}</h4>
+    </div>
+  </div>
+</div>

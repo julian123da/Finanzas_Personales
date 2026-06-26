@@ -1,0 +1,43 @@
+﻿<div class="login-page d-flex align-items-center justify-content-center min-vh-100">
+  <div class="login-card card border-0 shadow p-5">
+
+    <div class="text-center mb-4">
+      <h4 class="fw-bold">FinanceFlow</h4>
+      <p class="text-muted small">Gestiona tus finanzas con claridad</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold small">Correo electronico</label>
+        <input type="email" class="form-control" formControlName="email"
+          placeholder="admin@financeflow.com"
+          [class.is-invalid]="email.invalid && email.touched">
+        <div class="invalid-feedback" *ngIf="email.errors?.['required']">El correo es requerido.</div>
+        <div class="invalid-feedback" *ngIf="email.errors?.['email']">Ingresa un correo valido.</div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold small">Contrasena</label>
+        <input type="password" class="form-control" formControlName="password"
+          placeholder="........"
+          [class.is-invalid]="password.invalid && password.touched">
+        <div class="invalid-feedback" *ngIf="password.errors?.['required']">La contrasena es requerida.</div>
+        <div class="invalid-feedback" *ngIf="password.errors?.['minlength']">Minimo 4 caracteres.</div>
+      </div>
+
+      <div class="alert alert-danger py-2 small" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ loading ? 'Ingresando...' : 'Iniciar sesion' }}
+      </button>
+
+    </form>
+
+    <p class="text-center text-muted small mt-4 mb-0">
+      Demo: <code>admin@financeflow.com</code> / <code>1234</code>
+    </p>
+
+  </div>
+</div>

@@ -1,0 +1,109 @@
+﻿<div class="transactions">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h5 class="fw-bold mb-1">Transacciones</h5>
+      <p class="text-muted small mb-0">Historial completo de movimientos</p>
+    </div>
+    <button class="btn btn-primary" (click)="openNew()" *ngIf="!showForm()">
+      + Nueva transaccion
+    </button>
+  </div>
+
+  <!-- Formulario agregar / editar -->
+  <div class="card border-0 shadow-sm p-4 mb-4 form-panel" *ngIf="showForm()">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="fw-semibold mb-0">
+        {{ editingId() ? 'Editar transaccion' : 'Nueva transaccion' }}
+      </h6>
+      <button class="btn btn-sm btn-outline-secondary" (click)="cancel()">Cancelar</button>
+    </div>
+
+    <form [formGroup]="txForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Descripcion</label>
+          <input type="text" class="form-control" formControlName="description"
+            [class.is-invalid]="txForm.get('description')!.invalid && txForm.get('description')!.touched">
+          <div class="invalid-feedback">Minimo 3 caracteres.</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Monto (COP)</label>
+          <input type="number" class="form-control" formControlName="amount"
+            [class.is-invalid]="txForm.get('amount')!.invalid && txForm.get('amount')!.touched">
+          <div class="invalid-feedback">Ingresa un monto valido.</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Fecha</label>
+          <input type="date" class="form-control" formControlName="date">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Tipo</label>
+          <select class="form-select" formControlName="type">
+            <option value="income">Ingreso</option>
+            <option value="expense">Gasto</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Categoria</label>
+          <select class="form-select" formControlName="category">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button type="submit" class="btn w-100"
+            [class.btn-success]="!editingId()"
+            [class.btn-warning]="editingId()"
+            [disabled]="txForm.invalid">
+            {{ editingId() ? 'Guardar cambios' : 'Agregar' }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card border-0 shadow-sm p-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Fecha</th>
+            <th>Descripcion</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th class="text-end">Monto</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of finance.transactions()"
+            [class.table-warning]="editingId() === t.id">
+            <td class="text-muted small">{{ t.date }}</td>
+            <td>{{ t.description }}</td>
+            <td><span class="badge bg-light text-dark border">{{ t.category }}</span></td>
+            <td>
+              <span class="badge"
+                [class.bg-success]="t.type === 'income'"
+                [class.bg-danger]="t.type === 'expense'">
+                {{ t.type === 'income' ? 'Ingreso' : 'Gasto' }}
+              </span>
+            </td>
+            <td class="text-end fw-semibold"
+              [class.text-success]="t.type === 'income'"
+              [class.text-danger]="t.type === 'expense'">
+              {{ t.type === 'income' ? '+' : '-' }}{{ t.amount | currencyFormat }}
+            </td>
+            <td class="text-center">
+              <div class="d-flex gap-1 justify-content-center">
+                <button class="btn btn-sm btn-outline-primary" (click)="openEdit(t)">Editar</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="delete(t.id)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

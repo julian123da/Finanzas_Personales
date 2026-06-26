@@ -1,0 +1,11 @@
+﻿.app-shell {
+  display: flex;
+
+  .main-content {
+    margin-left: 240px;
+    flex: 1;
+    min-height: 100vh;
+    background: #f8f9fa;
+  }
+}
+
